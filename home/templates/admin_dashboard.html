@@ -1,0 +1,295 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block crumb %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+  {% if notice %}
+    <div class="alert alert-warning">{{ notice }}</div>
+  {% endif %}
+
+  <!-- Summary cards -->
+  <div class="row">
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-users f-30 text-primary"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">{{ customer_count|default:0 }}</h3>
+              <span class="d-block text-uppercase text-muted">Total Customers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-wallet f-30 text-info"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">{{ account_count|default:0 }}</h3>
+              <span class="d-block text-uppercase text-muted">Total Accounts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-bank f-30 text-warning"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">Rs. {{ total_balances|default:0|floatformat:2 }}</h3>
+              <span class="d-block text-uppercase text-muted">Sum of Recorded Account Balances</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-arrow-circle-down f-30 text-success"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">Rs. {{ deposits_today|default:0|floatformat:2 }}</h3>
+              <span class="d-block text-uppercase text-muted">Today's Deposits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-arrow-circle-up f-30 text-danger"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">Rs. {{ withdrawals_today|default:0|floatformat:2 }}</h3>
+              <span class="d-block text-uppercase text-muted">Today's Withdrawals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-auto"><i class="ph ph-arrows-left-right f-30 text-primary"></i></div>
+            <div class="col">
+              <h3 class="f-w-300 mb-1">Rs. {{ transfers_today|default:0|floatformat:2 }}</h3>
+              <span class="d-block text-uppercase text-muted">Today's Transfers Sent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card">
+    <div class="card-header">
+      <h5>Filter Dashboard Data</h5>
+    </div>
+    <div class="card-body">
+      <form method="GET" class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label for="start_date" class="form-label">Start Date</label>
+          <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date|date:'Y-m-d' }}" required />
+        </div>
+        <div class="col-md-3">
+          <label for="end_date" class="form-label">End Date</label>
+          <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date|date:'Y-m-d' }}" required />
+        </div>
+        <div class="col-md-3">
+          <label for="type" class="form-label">Transaction Type</label>
+          <select class="form-select" id="type" name="type">
+            <option value="" {% if not selected_type %}selected{% endif %}>All Transactions</option>
+            <option value="deposit" {% if selected_type == 'deposit' %}selected{% endif %}>Deposits</option>
+            <option value="withdrawal" {% if selected_type == 'withdrawal' %}selected{% endif %}>Withdrawals</option>
+            <option value="transfer" {% if selected_type == 'transfer' %}selected{% endif %}>Transfers</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary w-100"><i class="ph ph-funnel me-1"></i>Apply Filters</button>
+        </div>
+      </form>
+      <p class="text-muted mt-3 mb-0">
+        Selected period: <strong>{{ start_date|date:'d M Y' }} - {{ end_date|date:'d M Y' }}</strong>.
+        Dates use the database server's time. Money in = deposits, money out = withdrawals.
+        Transfers stay inside the bank, so they appear only in the breakdown chart (counted once, as money sent).
+      </p>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row">
+    <div class="col-xl-8">
+      <div class="card">
+        <div class="card-header">
+          <h5>Daily Money In and Out</h5>
+        </div>
+        <div class="card-body">
+          <div style="position: relative; height: 320px; width: 100%">
+            <canvas id="moneyFlowChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Transaction Breakdown</h5>
+        </div>
+        <div class="card-body">
+          <div style="position: relative; height: 320px; width: 100%">
+            <canvas id="transactionTypeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent transactions -->
+  <div class="card">
+    <div class="card-header">
+      <h5>Recent Transactions</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Date &amp; Time</th>
+              <th>Account Number</th>
+              <th>Type</th>
+              <th class="text-end">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for transaction in recent_transactions %}
+            <tr>
+              <td>{{ transaction.reference|default:transaction.id }}</td>
+              <td>
+                {% if transaction.created_at %}{{ transaction.created_at|date:'d M Y, h:i A' }}{% else %}—{% endif %}
+              </td>
+              <td>{{ transaction.account_number }}</td>
+              <td>
+                {% if transaction.type == 'Deposit' %}
+                  <span class="badge bg-light-success text-success">{{ transaction.type }}</span>
+                {% elif transaction.type == 'Withdrawal' %}
+                  <span class="badge bg-light-danger text-danger">{{ transaction.type }}</span>
+                {% elif transaction.type == 'Transfer Sent' %}
+                  <span class="badge bg-light-warning text-warning">{{ transaction.type }}</span>
+                {% else %}
+                  <span class="badge bg-light-info text-info">{{ transaction.type }}</span>
+                {% endif %}
+              </td>
+              <td class="text-end">Rs. {{ transaction.amount|default:0|floatformat:2 }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">No transactions found for the selected period.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ money_flow_labels|json_script:"money-flow-labels" }}
+{{ money_in_data|json_script:"money-in-data" }}
+{{ money_out_data|json_script:"money-out-data" }}
+{{ type_labels|json_script:"type-labels" }}
+{{ type_data|json_script:"type-data" }}
+
+<script>
+  const moneyFlowLabels = JSON.parse(document.getElementById('money-flow-labels').textContent);
+  const moneyInData = JSON.parse(document.getElementById('money-in-data').textContent);
+  const moneyOutData = JSON.parse(document.getElementById('money-out-data').textContent);
+  const typeLabels = JSON.parse(document.getElementById('type-labels').textContent);
+  const typeData = JSON.parse(document.getElementById('type-data').textContent);
+
+  // Template theme colours
+  const GREEN = '#1de9b6';
+  const RED = '#f44236';
+  const BLUE = '#04a9f5';
+
+  new Chart(document.getElementById('moneyFlowChart'), {
+    type: 'line',
+    data: {
+      labels: moneyFlowLabels,
+      datasets: [
+        {
+          label: 'Money in (deposits)',
+          data: moneyInData,
+          borderColor: GREEN,
+          backgroundColor: GREEN + '33',
+          fill: true,
+          tension: 0.3
+        },
+        {
+          label: 'Money out (withdrawals)',
+          data: moneyOutData,
+          borderColor: RED,
+          backgroundColor: RED + '33',
+          fill: true,
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { intersect: false, mode: 'index' },
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'Amount (Rs.)' } }
+      }
+    }
+  });
+
+  const typeColours = { 'Deposits': GREEN, 'Withdrawals': RED, 'Transfers': BLUE };
+
+  new Chart(document.getElementById('transactionTypeChart'), {
+    type: 'doughnut',
+    data: {
+      labels: typeLabels,
+      datasets: [{
+        label: 'Transaction Amount',
+        data: typeData,
+        backgroundColor: typeLabels.map(function (l) { return typeColours[l] || '#a389d4'; }),
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+</script>
+{% endblock %}

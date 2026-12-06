@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Mini Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f1f4;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: #333;
+        }
+
+        .container {
+            width: 400px;
+            padding: 34px 35px;
+
+            background: #ffffff;
+
+            border: 1px solid #eadde2;
+            border-radius: 12px;
+
+            box-shadow:
+                0 12px 30px rgba(80, 35, 55, 0.10);
+        }
+
+        /* LOGO */
+
+        .logo {
+            width: 50px;
+            height: 50px;
+
+            margin: 0 auto 14px;
+
+            border-radius: 50%;
+
+            background: #a94d72;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+
+            color: #54263b;
+
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin: 6px 0 0;
+
+            color: #95858c;
+
+            font-size: 13px;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            margin-bottom: 17px;
+
+            padding: 10px 12px;
+
+            background: #fbf1f5;
+
+            border: 1px solid #e8cbd7;
+
+            border-radius: 6px;
+
+            color: #7d3655;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            color: #4d3540;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            height: 41px;
+
+            padding: 8px 11px;
+
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+
+            background: #ffffff;
+
+            color: #333;
+
+            font-family: inherit;
+            font-size: 13px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #a94d72;
+
+            box-shadow:
+                0 0 0 2px rgba(169, 77, 114, 0.08);
+        }
+
+        input::placeholder {
+            color: #aaa0a5;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            height: 42px;
+
+            margin-top: 4px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: #a94d72;
+            color: white;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #8f3e60;
+        }
+
+        /* HOME BUTTON */
+
+        .home-button {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            text-align: center;
+            text-decoration: none;
+
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+
+            background: white;
+            color: #6d4b5a;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+        .home-button:hover {
+            background: #faf5f7;
+
+            border-color: #b98a9e;
+
+            color: #8f3e60;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 20px;
+
+            padding-top: 12px;
+
+            border-top: 1px solid #eee5e9;
+
+            text-align: center;
+
+            color: #9b8c93;
+
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 92%;
+
+                padding: 30px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+        MB
+    </div>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Login
+        </h1>
+
+        <p class="subtitle">
+            Access your Mini Bank account
+        </p>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    {% if message %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- LOGIN FORM -->
+
+    <form method="POST" action="/login/">
+
+        {% csrf_token %}
+
+
+        <div class="form-group">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="login-button"
+        >
+            Login
+        </button>
+
+    </form>
+
+
+    <!-- BACK TO HOME -->
+
+    <a
+        href="/"
+        class="home-button"
+    >
+        Back to Home
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Mini Bank &nbsp;|&nbsp; Secure Banking
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - Mini Bank</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8f1f4;
+    color: #333;
+}
+.navbar {
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 1px solid #eadde2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 45px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #a94d72;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.brand-name {
+    color: #54263b
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.account-number-top {
+    color: #806f77;
+    font-size: 12px;
+}
+
+.logout {
+    padding: 7px 14px;
+    border-radius: 5px;
+    background: #54263b;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.logout:hover {
+    background: #3f1c2c;
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.container {
+    width: 900px;
+    max-width: 92%;
+    margin: 35px auto;
+}
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome {
+    margin-bottom: 24px;
+}
+
+.welcome h1 {
+    margin: 0;
+    color: #54263b;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.welcome p {
+    margin: 6px 0 0;
+    color: #95858c;
+    font-size: 13px;
+}
+
+/* =====================================================
+   ACCOUNT CARD
+===================================================== */
+
+.account-card {
+    width: 100%;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        #a94d72,
+        #c97893
+    );
+    color: white;
+    box-shadow: 0 12px 28px rgba(100, 40, 65, 0.16);
+}
+
+/* =====================================================
+   ACCOUNT HOLDER
+===================================================== */
+
+.account-label {
+    font-size: 10px;
+    opacity: 0.72;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.holder-name {
+    margin-top: 6px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* =====================================================
+   ACCOUNT INFORMATION
+===================================================== */
+
+.account-details {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+    align-items: end;
+}
+
+/* =====================================================
+   ACCOUNT NUMBER
+===================================================== */
+
+.account-number-section,
+.balance-section {
+    min-width: 0;
+}
+
+.account-number-label,
+.balance-label {
+    display: block;
+    font-size: 10px;
+    opacity: 0.72;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.account-number-value {
+    margin-top: 7px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+/* =====================================================
+   BALANCE
+===================================================== */
+
+.balance-display {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 30px;
+}
+
+.balance-value {
+    display: inline-flex;
+    align-items: center;
+    min-width: 125px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.5px;
+}
+
+.hidden-balance {
+    font-size: 14px;
+    letter-spacing: 3px;
+    min-width: 125px;
+}
+
+/* =====================================================
+   EYE BUTTON
+===================================================== */
+
+.balance-toggle {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.balance-toggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+.balance-toggle:active {
+    transform: scale(0.94);
+}
+
+.eye-icon {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title {
+    margin: 0 0 14px;
+    color: #54263b;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.service {
+    display: block;
+    min-height: 104px;
+    padding: 21px 17px;
+    background: white;
+    border: 1px solid #eadde2;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #54263b;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.service:hover {
+    border-color: #c995aa;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(80, 35, 55, 0.08);
+}
+
+.service-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.service-text {
+    margin-top: 6px;
+    color: #95858c;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   NO ACCOUNT
+===================================================== */
+
+.no-account {
+    background: white;
+    border: 1px solid #eadde2;
+    border-radius: 12px;
+    padding: 42px 30px;
+    text-align: center;
+}
+
+.no-account h2 {
+    margin: 0;
+    color: #54263b;
+    font-size: 20px;
+}
+
+.no-account p {
+    margin: 9px 0 22px;
+    color: #95858c;
+    font-size: 13px;
+}
+
+.create-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 6px;
+    background: #a94d72;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.create-btn:hover {
+    background: #8f3e60;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    margin-top: 38px;
+    padding: 15px;
+    text-align: center;
+    border-top: 1px solid #eadde2;
+    color: #9b8c93;
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .account-number-top {
+        display: none;
+    }
+
+    .account-details {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+        column-gap: 0;
+    }
+
+    .balance-section {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 430px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .account-card {
+        padding: 24px 22px;
+    }
+
+    .account-details {
+        margin-top: 24px;
+        padding-top: 18px;
+    }
+
+    .account-number-value {
+        font-size: 15px;
+    }
+
+    .balance-value {
+        font-size: 17px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<div class="navbar">
+
+    <div class="brand">
+
+        <div class="logo">
+            MB
+        </div>
+
+        <div class="brand-name">
+            Mini Bank
+        </div>
+
+    </div>
+
+    <div class="account-info">
+
+        {% if account_number %}
+
+            <span class="account-number-top">
+                Account: {{ account_number }}
+            </span>
+
+        {% endif %}
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="container">
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ name }}
+        </h1>
+
+        <p>
+            Manage your Mini Bank account and banking services.
+        </p>
+
+    </div>
+
+    {% if account_number %}
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <div class="account-card">
+
+            <div class="account-label">
+                Account Holder
+            </div>
+
+            <div class="holder-name">
+                {{ name }}
+            </div>
+
+            <div class="account-details">
+
+                <!-- ACCOUNT NUMBER -->
+
+                <div class="account-number-section">
+
+                    <div class="account-number-label">
+                        Account Number
+                    </div>
+
+                    <div class="account-number-value">
+                        {{ account_number }}
+                    </div>
+
+                </div>
+
+                <!-- CURRENT BALANCE -->
+
+                <div class="balance-section">
+
+                    <div class="balance-label">
+                        Current Balance
+                    </div>
+
+                    <div class="balance-display">
+
+                        <span
+                            id="balanceValue"
+                            class="balance-value hidden-balance"
+                            data-balance="{{ balance }}"
+                        >
+                            ••••••••
+                        </span>
+
+                        <button
+                            type="button"
+                            id="balanceToggle"
+                            class="balance-toggle"
+                            onclick="toggleBalance()"
+                            aria-label="Show balance"
+                            title="Show balance"
+                        >
+
+                            <svg
+                                id="eyeIcon"
+                                class="eye-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+
+                                <path
+                                    d="M2 12s3.5-6 10-6
+                                    10 6 10 6
+                                    -3.5 6-10 6
+                                    S2 12 2 12z"
+                                ></path>
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="2.5"
+                                ></circle>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BANKING SERVICES -->
+
+        <h2 class="section-title">
+            Banking Services
+        </h2>
+
+        <div class="grid">
+
+            <!-- DEPOSIT -->
+
+            <a
+                href="{% url 'deposit' %}"
+                class="service"
+            >
+
+                <div class="service-title">
+                    Deposit Money
+                </div>
+
+                <div class="service-text">
+                    Add money to your bank account.
+                </div>
+
+            </a>
+
+            <!-- WITHDRAW -->
+
+            <a
+                href="{% url 'withdrawal' %}"
+                class="service"
+            >
+
+                <div class="service-title">
+                    Withdraw Money
+                </div>
+
+                <div class="service-text">
+                    Withdraw money from your account.
+                </div>
+
+            </a>
+
+            <!-- TRANSFER -->
+
+            <a
+                href="{% url 'transfer' %}"
+                class="service"
+            >
+
+                <div class="service-title">
+                    Transfer Money
+                </div>
+
+                <div class="service-text">
+                    Send money to another account.
+                </div>
+
+            </a>
+
+            <!-- HISTORY -->
+
+            <a
+                href="/history/"
+                class="service"
+            >
+
+                <div class="service-title">
+                    Transaction History
+                </div>
+
+                <div class="service-text">
+                    View your previous transactions.
+                </div>
+
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <!-- NO ACCOUNT -->
+
+        <div class="no-account">
+
+            <h2>
+                You don't have a bank account yet
+            </h2>
+
+            <p>
+                Create your Mini Bank account to start using banking services.
+            </p>
+
+            <a
+                href="{% url 'create_account' %}"
+                class="create-btn"
+            >
+                Create Account
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Mini Bank &nbsp;|&nbsp; Secure Banking
+    </div>
+
+</div>
+
+<!-- =====================================================
+     BALANCE TOGGLE JAVASCRIPT
+===================================================== -->
+
+<script>
+
+function toggleBalance() {
+
+    const balanceElement =
+        document.getElementById("balanceValue");
+
+    const toggleButton =
+        document.getElementById("balanceToggle");
+
+    const eyeIcon =
+        document.getElementById("eyeIcon");
+
+    const actualBalance =
+        balanceElement.getAttribute("data-balance");
+
+    const isHidden =
+        balanceElement.classList.contains("hidden-balance");
+
+    /* SHOW BALANCE */
+
+    if (isHidden) {
+
+        balanceElement.textContent =
+            "Rs. " + actualBalance;
+
+        balanceElement.classList.remove(
+            "hidden-balance"
+        );
+
+        toggleButton.setAttribute(
+            "aria-label",
+            "Hide balance"
+        );
+
+        toggleButton.setAttribute(
+            "title",
+            "Hide balance"
+        );
+
+        eyeIcon.innerHTML = `
+
+            <path
+                d="M3 3l18 18"
+            ></path>
+
+            <path
+                d="M10.6 5.1A10.8 10.8 0 0 1 12 5
+                c6.5 0 10 7 10 7
+                s-3.5 7-10 7
+                c-1.8 0-3.4-.5-4.8-1.2"
+            ></path>
+
+            <path
+                d="M6.2 6.2C3.5 8.1 2 12 2 12
+                s1.5 3.2 4.2 5.3"
+            ></path>
+
+        `;
+
+    }
+
+    /* HIDE BALANCE */
+
+    else {
+
+        balanceElement.textContent =
+            "••••••••";
+
+        balanceElement.classList.add(
+            "hidden-balance"
+        );
+
+        toggleButton.setAttribute(
+            "aria-label",
+            "Show balance"
+        );
+
+        toggleButton.setAttribute(
+            "title",
+            "Show balance"
+        );
+
+        eyeIcon.innerHTML = `
+
+            <path
+                d="M2 12s3.5-6 10-6
+                10 6 10 6
+                -3.5 6-10 6
+                S2 12 2 12z"
+            ></path>
+
+            <circle
+                cx="12"
+                cy="12"
+                r="2.5"
+            ></circle>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+<!-- =====================================================
+     BACK BUTTON SECURITY
+===================================================== -->
+
+<script>
+
+window.addEventListener('pageshow', function (event) {
+
+    if (
+        event.persisted ||
+        (performance && performance.navigation.type === 2)
+    ) {
+
+        window.location.reload();
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

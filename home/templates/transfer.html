@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transfer Money - Mini Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f1f4;
+            color: #333;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 600px;
+            max-width: 94%;
+            margin: 35px auto;
+            padding: 38px 44px 28px;
+            background: #ffffff;
+            border: 1px solid #eadde2;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(80, 35, 55, 0.10);
+        }
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 17px;
+
+            border-radius: 50%;
+            background: #b34f76;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+            font-weight: 700;
+
+            box-shadow: 0 7px 18px rgba(179, 79, 118, 0.20);
+        }
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        h1 {
+            margin: 0;
+            text-align: center;
+
+            color: #54263b;
+            font-size: 29px;
+            font-weight: 650;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            margin: 7px 0 31px;
+
+            text-align: center;
+            color: #9a7e89;
+
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           DJANGO MESSAGES
+        ========================= */
+
+        .message,
+        .error {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message {
+            background: #fbf1f5;
+            border: 1px solid #e8cbd7;
+            color: #7d3655;
+        }
+
+        .error {
+            background: #fff4f5;
+            border: 1px solid #eccbd1;
+            color: #a03f51;
+        }
+
+        /* =========================
+           LABEL
+        ========================= */
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+
+            color: #4d3540;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            position: relative;
+        }
+
+        #beneficiarySearch {
+            width: 100%;
+            height: 48px;
+
+            padding: 0 14px;
+
+            border: 1px solid #d9c8d0;
+            border-radius: 8px;
+
+            outline: none;
+
+            background: #ffffff;
+            color: #49343e;
+
+            font-size: 14px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        #beneficiarySearch::placeholder {
+            color: #aa999f;
+        }
+
+        #beneficiarySearch:focus {
+            border-color: #b34f76;
+
+            box-shadow:
+                0 0 0 3px rgba(179, 79, 118, 0.09);
+        }
+
+        /* =========================
+           DROPDOWN
+        ========================= */
+
+        #beneficiaryDropdown {
+            display: none;
+
+            position: absolute;
+
+            top: 55px;
+            left: 0;
+            right: 0;
+
+            max-height: 280px;
+
+            overflow-y: auto;
+
+            background: #ffffff;
+
+            border: 1px solid #dfcfd6;
+            border-radius: 10px;
+
+            box-shadow:
+                0 14px 30px rgba(80, 35, 55, 0.14);
+
+            z-index: 1000;
+
+            animation: dropdownShow 0.16s ease;
+        }
+
+        @keyframes dropdownShow {
+
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* =========================
+           BENEFICIARY ITEM
+        ========================= */
+
+        .beneficiary-item {
+            position: relative;
+
+            min-height: 72px;
+
+            padding: 14px 52px 14px 16px;
+
+            border-bottom: 1px solid #f1e7eb;
+
+            cursor: pointer;
+
+            color: #6d5b63;
+
+            transition:
+                background 0.15s ease;
+        }
+
+        .beneficiary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .beneficiary-item:hover {
+            background: #fcf5f8;
+        }
+
+        .beneficiary-item strong {
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: #54263b;
+
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .account-number {
+            color: #927e87;
+            font-size: 12px;
+        }
+
+        /* =========================
+           REMOVE BUTTON
+        ========================= */
+
+        .remove-button {
+            position: absolute;
+
+            top: 50%;
+            right: 13px;
+
+            transform: translateY(-50%);
+
+            width: 30px;
+            height: 30px;
+
+            border: 1px solid #ecd8e0;
+            border-radius: 50%;
+
+            background: #fff6f8;
+            color: #b34f76;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+            transition:
+                background 0.18s ease,
+                color 0.18s ease,
+                border-color 0.18s ease;
+        }
+
+        .remove-button:hover {
+            background: #b34f76;
+            border-color: #b34f76;
+            color: white;
+        }
+
+        /* =========================
+           EMPTY BENEFICIARY
+        ========================= */
+
+        .empty {
+            padding: 23px 15px;
+
+            text-align: center;
+
+            color: #9a898f;
+
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            width: 34px;
+            height: 34px;
+
+            margin: 0 auto 9px;
+
+            border-radius: 50%;
+
+            background: #faf0f4;
+            color: #b34f76;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+        }
+
+        /* =========================
+           ADD BENEFICIARY
+        ========================= */
+
+        .add-beneficiary {
+            padding: 14px 16px;
+
+            color: #b34f76;
+
+            cursor: pointer;
+
+            font-size: 13px;
+            font-weight: 650;
+
+            background: #ffffff;
+
+            transition:
+                background 0.15s ease;
+        }
+
+        .add-beneficiary:hover {
+            background: #fcf4f7;
+        }
+
+        /* =========================
+           SELECTED BENEFICIARY
+        ========================= */
+
+        #selectedBeneficiary {
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 17px;
+
+            background: #fcf4f7;
+
+            border: 1px solid #ead5df;
+            border-radius: 10px;
+
+            color: #6d4b5a;
+
+            font-size: 13px;
+
+            animation: sectionShow 0.2s ease;
+        }
+
+        #selectedBeneficiary p {
+            margin: 7px 0;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        #selectedBeneficiary strong {
+            color: #54263b;
+            font-weight: 650;
+        }
+
+        #selectedBeneficiary span {
+            color: #7c6370;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        #amountSection,
+        #addBeneficiarySection {
+            display: none;
+
+            margin-top: 22px;
+            padding-top: 22px;
+
+            border-top: 1px solid #eee4e8;
+
+            animation: sectionShow 0.22s ease;
+        }
+
+        @keyframes sectionShow {
+
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        h3 {
+            margin: 0 0 16px;
+
+            color: #54263b;
+
+            font-size: 16px;
+            font-weight: 650;
+        }
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        #addBeneficiarySection input,
+        #amountSection input {
+            width: 100%;
+            height: 46px;
+
+            padding: 0 13px;
+
+            margin-bottom: 13px;
+
+            border: 1px solid #d9c8d0;
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+            color: #49343e;
+
+            font-size: 14px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        #addBeneficiarySection input:focus,
+        #amountSection input:focus {
+            border-color: #b34f76;
+
+            box-shadow:
+                0 0 0 3px rgba(179, 79, 118, 0.08);
+        }
+
+        #amountSection input[type="number"] {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           PRIMARY BUTTON
+        ========================= */
+
+        .primary-button {
+            width: 100%;
+            height: 46px;
+
+            margin-top: 5px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #b34f76;
+            color: white;
+
+            font-size: 13px;
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition:
+                background 0.18s ease,
+                transform 0.12s ease,
+                box-shadow 0.18s ease;
+        }
+
+        .primary-button:hover {
+            background: #983f63;
+
+            box-shadow:
+                0 7px 18px rgba(179, 79, 118, 0.18);
+        }
+
+        .primary-button:active {
+            transform: translateY(1px);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* =========================
+           SECONDARY BUTTON
+        ========================= */
+
+        .secondary-button {
+            width: 100%;
+            height: 44px;
+
+            margin-top: 9px;
+
+            border: 1px solid #d9c8d0;
+            border-radius: 8px;
+
+            background: white;
+            color: #6d4b5a;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.18s ease,
+                border-color 0.18s ease;
+        }
+
+        .secondary-button:hover {
+            background: #faf5f7;
+            border-color: #cdb9c2;
+        }
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-button {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            height: 46px;
+
+            margin-top: 21px;
+
+            border: 1px solid #d9c8d0;
+            border-radius: 8px;
+
+            text-align: center;
+            text-decoration: none;
+
+            color: #6d4b5a;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition:
+                background 0.18s ease,
+                border-color 0.18s ease;
+        }
+
+        .back-button:hover {
+            background: #faf5f7;
+            border-color: #cdb9c2;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            margin-top: 26px;
+            padding-top: 16px;
+
+            border-top: 1px solid #eee4e8;
+
+            text-align: center;
+
+            color: #9b8c93;
+
+            font-size: 11px;
+        }
+
+        /* =========================
+           POPUP OVERLAY
+        ========================= */
+
+        .popup-overlay {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(45, 24, 35, 0.42);
+
+            backdrop-filter: blur(3px);
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 5000;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        /* =========================
+           POPUP
+        ========================= */
+
+        .result-popup {
+            width: 390px;
+            max-width: 100%;
+
+            padding: 34px 30px 29px;
+
+            background: #ffffff;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 70px rgba(45, 24, 35, 0.25);
+
+            animation: popupShow 0.25s ease;
+        }
+
+        @keyframes popupShow {
+
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* =========================
+           POPUP ICON
+        ========================= */
+
+        .result-icon {
+            width: 68px;
+            height: 68px;
+
+            margin: 0 auto 17px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 31px;
+            font-weight: 700;
+        }
+
+        .result-icon.success {
+            background: #f3e4eb;
+            color: #a9426d;
+        }
+
+        .result-icon.failed {
+            background: #fae8eb;
+            color: #b54558;
+        }
+
+        .result-icon.cancelled {
+            background: #f5eee8;
+            color: #9a704d;
+        }
+
+        /* =========================
+           POPUP CONTENT
+        ========================= */
+
+        .result-popup h2 {
+            margin: 0 0 9px;
+
+            color: #54263b;
+
+            font-size: 22px;
+            font-weight: 650;
+        }
+
+        .result-popup p {
+            margin: 0 auto 22px;
+
+            max-width: 300px;
+
+            color: #8c7881;
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           TRANSFER DETAILS
+        ========================= */
+
+        .transfer-details {
+            display: none;
+
+            margin-bottom: 21px;
+
+            padding: 13px 15px;
+
+            background: #fcf6f8;
+
+            border: 1px solid #eee0e6;
+            border-radius: 9px;
+
+            text-align: left;
+        }
+
+        .transfer-detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+
+            padding: 5px 0;
+
+            font-size: 12px;
+        }
+
+        .transfer-detail-row span:first-child {
+            color: #95828a;
+        }
+
+        .transfer-detail-row span:last-child {
+            color: #54263b;
+            font-weight: 650;
+            text-align: right;
+        }
+
+        /* =========================
+           POPUP BUTTONS
+        ========================= */
+
+        .popup-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .popup-primary,
+        .popup-secondary,
+        .popup-retry {
+            width: 100%;
+            height: 43px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition:
+                background 0.18s ease,
+                border-color 0.18s ease;
+        }
+
+        .popup-primary {
+            border: none;
+
+            background: #b34f76;
+            color: white;
+        }
+
+        .popup-primary:hover {
+            background: #983f63;
+        }
+
+        .popup-secondary {
+            border: 1px solid #d9c8d0;
+
+            background: white;
+            color: #6d4b5a;
+        }
+
+        .popup-secondary:hover {
+            background: #faf5f7;
+        }
+
+        .popup-retry {
+            border: 1px solid #ead5df;
+
+            background: #fcf4f7;
+            color: #a6426d;
+        }
+
+        .popup-retry:hover {
+            background: #f8e9ef;
+        }
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .button-loading {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            border-top-color: white;
+
+            border-radius: 50%;
+
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .container {
+                margin: 18px auto;
+                padding: 30px 22px 23px;
+            }
+
+            .logo {
+                width: 55px;
+                height: 55px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                margin-bottom: 27px;
+            }
+
+            #selectedBeneficiary p {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            #selectedBeneficiary span {
+                text-align: left;
+            }
+
+            .result-popup {
+                padding: 30px 22px 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =========================
+         LOGO
+    ========================= -->
+
+    <div class="logo">
+        MB
+    </div>
+
+
+    <!-- =========================
+         TITLE
+    ========================= -->
+
+    <h1>
+        Transfer Money
+    </h1>
+
+    <p class="subtitle">
+        Select a beneficiary and enter the transfer amount.
+    </p>
+
+
+    <!-- =========================
+         DJANGO ERROR
+    ========================= -->
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         DJANGO MESSAGE
+    ========================= -->
+
+    {% if message and not transfer_status %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         BENEFICIARY
+    ========================= -->
+
+    <label for="beneficiarySearch">
+        Beneficiary
+    </label>
+
+
+    <div class="search-box">
+
+
+        <input
+            type="text"
+            id="beneficiarySearch"
+            placeholder="Search beneficiary..."
+            autocomplete="off"
+            aria-label="Search beneficiary"
+        >
+
+
+        <div id="beneficiaryDropdown">
+
+
+            {% if beneficiaries %}
+
+
+                {% for beneficiary in beneficiaries %}
+
+
+                    <div
+                        class="beneficiary-item"
+                        data-account="{{ beneficiary.beneficiary_acc_no }}"
+                        data-name="{{ beneficiary.nickname|default:'Account Holder' }}"
+                    >
+
+
+                        <strong>
+                            {{ beneficiary.nickname|default:"Account Holder" }}
+                        </strong>
+
+
+                        <div class="account-number">
+
+                            Account Number:
+                            {{ beneficiary.beneficiary_acc_no }}
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="remove-button"
+                            onclick="removeBeneficiary(event, '{{ beneficiary.id }}')"
+                            title="Remove beneficiary"
+                            aria-label="Remove beneficiary"
+                        >
+                            ×
+                        </button>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        +
+                    </div>
+
+                    No saved beneficiaries yet.
+
+                </div>
+
+
+            {% endif %}
+
+
+            <div
+                class="add-beneficiary"
+                id="addBeneficiaryButton"
+            >
+                + Add Beneficiary
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         SELECTED BENEFICIARY
+    ========================= -->
+
+    <div id="selectedBeneficiary">
+
+
+        <p>
+
+            <strong>
+                Account Holder
+            </strong>
+
+            <span id="selectedName"></span>
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                Account Number
+            </strong>
+
+            <span id="selectedAccount"></span>
+
+        </p>
+
+
+    </div>
+
+
+    <!-- =========================
+         ADD BENEFICIARY
+    ========================= -->
+
+    <div id="addBeneficiarySection">
+
+
+        <h3>
+            Add Beneficiary
+        </h3>
+
+
+        <form
+            method="POST"
+            action="{% url 'add_beneficiary' %}"
+            id="addBeneficiaryForm"
+        >
+
+            {% csrf_token %}
+
+
+            <label for="beneficiaryAccountNumber">
+                Account Number
+            </label>
+
+
+            <input
+                type="number"
+                id="beneficiaryAccountNumber"
+                name="beneficiary_acc_no"
+                placeholder="Enter account number"
+                required
+            >
+
+
+            <label for="nickname">
+                Nickname / Account Holder Name
+            </label>
+
+
+            <input
+                type="text"
+                id="nickname"
+                name="nickname"
+                maxlength="50"
+                placeholder="e.g. Mother, Friend"
+            >
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Add Beneficiary
+            </button>
+
+
+        </form>
+
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="cancelAddButton"
+        >
+            Cancel
+        </button>
+
+
+    </div>
+
+
+    <!-- =========================
+         TRANSFER AMOUNT
+    ========================= -->
+
+    <div id="amountSection">
+
+
+        <h3>
+            Enter Transfer Amount
+        </h3>
+
+
+        <form
+            method="POST"
+            id="transferForm"
+        >
+
+            {% csrf_token %}
+
+
+            <input
+                type="hidden"
+                name="beneficiary_acc_no"
+                id="beneficiaryAccountInput"
+            >
+
+
+            <label for="amount">
+                Amount
+            </label>
+
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                step="0.01"
+                min="0.01"
+                placeholder="Enter amount"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="primary-button"
+                id="transferButton"
+            >
+
+                <span id="transferButtonText">
+                    Transfer Money
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- =========================
+         BACK DASHBOARD
+    ========================= -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back-button"
+    >
+        Back to Dashboard
+    </a>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <div class="footer">
+
+        Mini Bank
+        &nbsp;|&nbsp;
+        Secure Banking
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     RESULT POPUP
+===================================================== -->
+
+
+<div
+    class="popup-overlay"
+    id="resultPopup"
+>
+
+
+    <div
+        class="result-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resultTitle"
+    >
+
+
+        <!-- ICON -->
+
+        <div
+            class="result-icon"
+            id="resultIcon"
+        >
+            ✓
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h2 id="resultTitle">
+            Transfer Successful
+        </h2>
+
+
+        <!-- MESSAGE -->
+
+        <p id="resultMessage">
+            Your money has been transferred successfully.
+        </p>
+
+
+        <!-- TRANSFER DETAILS -->
+
+        {% if amount or transfer_amount %}
+
+            <div
+                class="transfer-details"
+                id="transferDetails"
+            >
+
+                <div class="transfer-detail-row">
+
+                    <span>
+                        Amount
+                    </span>
+
+                    <span>
+                       Rs. {{ transfer_amount }}
+                    </span>
+
+                </div>
+
+
+                {% if beneficiary_account %}
+
+                    <div class="transfer-detail-row">
+
+                        <span>
+                            Account
+                        </span>
+
+                        <span>
+                            {{ beneficiary_account }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ACTIONS -->
+
+        <div class="popup-actions">
+
+
+            <!-- NEW TRANSFER -->
+
+            <button
+                type="button"
+                class="popup-primary"
+                onclick="newTransfer()"
+            >
+                New Transfer
+            </button>
+
+
+            <!-- DASHBOARD -->
+
+            <button
+                type="button"
+                class="popup-secondary"
+                onclick="goToDashboard()"
+            >
+                Back to Dashboard
+            </button>
+
+
+            <!-- RETRY -->
+
+            <button
+                type="button"
+                class="popup-retry"
+                onclick="retryTransfer()"
+            >
+                Retry
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+
+    const searchBox =
+        document.getElementById("beneficiarySearch");
+
+
+    const dropdown =
+        document.getElementById("beneficiaryDropdown");
+
+
+    const beneficiaryItems =
+        document.querySelectorAll(".beneficiary-item");
+
+
+    const addBeneficiaryButton =
+        document.getElementById("addBeneficiaryButton");
+
+
+    const addBeneficiarySection =
+        document.getElementById("addBeneficiarySection");
+
+
+    const cancelAddButton =
+        document.getElementById("cancelAddButton");
+
+
+    const amountSection =
+        document.getElementById("amountSection");
+
+
+    const selectedBeneficiary =
+        document.getElementById("selectedBeneficiary");
+
+
+    const selectedName =
+        document.getElementById("selectedName");
+
+
+    const selectedAccount =
+        document.getElementById("selectedAccount");
+
+
+    const beneficiaryAccountInput =
+        document.getElementById("beneficiaryAccountInput");
+
+
+    const transferForm =
+        document.getElementById("transferForm");
+
+
+    const transferButton =
+        document.getElementById("transferButton");
+
+
+    const transferButtonText =
+        document.getElementById("transferButtonText");
+
+
+    const resultPopup =
+        document.getElementById("resultPopup");
+
+
+    const resultIcon =
+        document.getElementById("resultIcon");
+
+
+    const resultTitle =
+        document.getElementById("resultTitle");
+
+
+    const resultMessage =
+        document.getElementById("resultMessage");
+
+
+    /* =====================================================
+       OPEN BENEFICIARY DROPDOWN
+    ===================================================== */
+
+
+    searchBox.addEventListener(
+        "focus",
+        function () {
+
+            dropdown.style.display = "block";
+
+        }
+    );
+
+
+    /* =====================================================
+       SEARCH BENEFICIARY
+    ===================================================== */
+
+
+    searchBox.addEventListener(
+        "input",
+        function () {
+
+
+            const value =
+                searchBox.value
+                    .toLowerCase()
+                    .trim();
+
+
+            let visibleItems = 0;
+
+
+            beneficiaryItems.forEach(
+                function (item) {
+
+
+                    const text =
+                        item.innerText
+                            .toLowerCase();
+
+
+                    if (
+                        value === "" ||
+                        text.includes(value)
+                    ) {
+
+                        item.style.display = "block";
+
+                        visibleItems++;
+
+                    } else {
+
+                        item.style.display = "none";
+
+                    }
+
+                }
+            );
+
+
+            dropdown.style.display = "block";
+
+
+        }
+    );
+
+
+    /* =====================================================
+       SELECT BENEFICIARY
+    ===================================================== */
+
+
+    beneficiaryItems.forEach(
+        function (item) {
+
+
+            item.addEventListener(
+                "click",
+                function () {
+
+
+                    const account =
+                        item.dataset.account;
+
+
+                    const name =
+                        item.dataset.name;
+
+
+                    if (!account) {
+                        return;
+                    }
+
+
+                    selectedName.innerText =
+                        name;
+
+
+                    selectedAccount.innerText =
+                        account;
+
+
+                    beneficiaryAccountInput.value =
+                        account;
+
+
+                    selectedBeneficiary.style.display =
+                        "block";
+
+
+                    amountSection.style.display =
+                        "block";
+
+
+                    addBeneficiarySection.style.display =
+                        "none";
+
+
+                    dropdown.style.display =
+                        "none";
+
+
+                    searchBox.value =
+                        name;
+
+
+                    /*
+                     * Scroll slightly toward amount
+                     */
+
+                    setTimeout(
+                        function () {
+
+                            amountSection.scrollIntoView({
+                                behavior: "smooth",
+                                block: "nearest"
+                            });
+
+                        },
+                        100
+                    );
+
+
+                }
+            );
+
+
+        }
+    );
+
+
+    /* =====================================================
+       ADD BENEFICIARY
+    ===================================================== */
+
+
+    addBeneficiaryButton.addEventListener(
+        "click",
+        function (event) {
+
+
+            event.stopPropagation();
+
+
+            addBeneficiarySection.style.display =
+                "block";
+
+
+            amountSection.style.display =
+                "none";
+
+
+            selectedBeneficiary.style.display =
+                "none";
+
+
+            dropdown.style.display =
+                "none";
+
+
+            document
+                .getElementById("beneficiaryAccountNumber")
+                .focus();
+
+
+        }
+    );
+
+
+    /* =====================================================
+       CANCEL ADD BENEFICIARY
+    ===================================================== */
+
+
+    cancelAddButton.addEventListener(
+        "click",
+        function () {
+
+
+            addBeneficiarySection.style.display =
+                "none";
+
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE DROPDOWN
+    ===================================================== */
+
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+
+            if (
+                !event.target.closest(".search-box")
+            ) {
+
+                dropdown.style.display =
+                    "none";
+
+            }
+
+
+        }
+    );
+
+
+    /* =====================================================
+       REMOVE BENEFICIARY
+    ===================================================== */
+
+
+    function removeBeneficiary(
+        event,
+        beneficiaryId
+    ) {
+
+
+        /*
+         * VERY IMPORTANT:
+         * Prevent beneficiary item click.
+         */
+
+        event.stopPropagation();
+
+
+        /*
+         * Create confirmation popup
+         */
+
+        const confirmed =
+            confirm(
+                "Are you sure you want to remove this beneficiary?"
+            );
+
+
+        if (!confirmed) {
+            return;
+        }
+
+
+        /*
+         * Create POST form
+         */
+
+        const form =
+            document.createElement("form");
+
+
+        form.method =
+            "POST";
+
+
+        form.action =
+            "{% url 'remove_beneficiary' %}";
+
+
+        /*
+         * CSRF
+         */
+
+        const csrfToken =
+            document.querySelector(
+                '[name="csrfmiddlewaretoken"]'
+            );
+
+
+        if (!csrfToken) {
+
+            alert(
+                "Security token not found. Please refresh the page."
+            );
+
+            return;
+
+        }
+
+
+        const csrfInput =
+            document.createElement("input");
+
+
+        csrfInput.type =
+            "hidden";
+
+
+        csrfInput.name =
+            "csrfmiddlewaretoken";
+
+
+        csrfInput.value =
+            csrfToken.value;
+
+
+        form.appendChild(
+            csrfInput
+        );
+
+
+        /*
+         * Beneficiary ID
+         */
+
+        const idInput =
+            document.createElement("input");
+
+
+        idInput.type =
+            "hidden";
+
+
+        idInput.name =
+            "beneficiary_id";
+
+
+        idInput.value =
+            beneficiaryId;
+
+
+        form.appendChild(
+            idInput
+        );
+
+
+        /*
+         * Submit
+         */
+
+        document.body.appendChild(
+            form
+        );
+
+
+        form.submit();
+
+
+    }
+
+
+    /* =====================================================
+       TRANSFER LOADING STATE
+    ===================================================== */
+
+
+    if (transferForm) {
+
+
+        transferForm.addEventListener(
+            "submit",
+            function () {
+
+
+                /*
+                 * Prevent accidental double-clicks.
+                 */
+
+                transferButton.disabled =
+                    true;
+
+
+                transferButtonText.innerHTML = `
+
+                    <span class="button-loading">
+
+                        <span class="spinner"></span>
+
+                        Processing Transfer...
+
+                    </span>
+
+                `;
+
+
+            }
+        );
+
+
+    }
+
+
+    /* =====================================================
+       SHOW SUCCESS
+    ===================================================== */
+
+
+    function showSuccessPopup() {
+
+
+        resultIcon.className =
+            "result-icon success";
+
+
+        resultIcon.innerText =
+            "✓";
+
+
+        resultTitle.innerText =
+            "Transfer Successful";
+
+
+        resultMessage.innerText =
+            "Your money has been transferred successfully.";
+
+
+        resultPopup.classList.add(
+            "show"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+
+    }
+
+
+    /* =====================================================
+       SHOW FAILED
+    ===================================================== */
+
+
+    function showFailedPopup() {
+
+
+        resultIcon.className =
+            "result-icon failed";
+
+
+        resultIcon.innerText =
+            "×";
+
+
+        resultTitle.innerText =
+            "Transfer Failed";
+
+
+        resultMessage.innerText =
+            "The transfer could not be completed. Please try again.";
+
+
+        resultPopup.classList.add(
+            "show"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+
+    }
+
+
+    /* =====================================================
+       SHOW CANCELLED
+    ===================================================== */
+
+
+    function showCancelledPopup() {
+
+
+        resultIcon.className =
+            "result-icon cancelled";
+
+
+        resultIcon.innerText =
+            "!";
+
+
+        resultTitle.innerText =
+            "Transfer Cancelled";
+
+
+        resultMessage.innerText =
+            "The transfer was cancelled and no money was transferred.";
+
+
+        resultPopup.classList.add(
+            "show"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+
+    }
+
+
+    /* =====================================================
+       NEW TRANSFER
+    ===================================================== */
+
+
+    function newTransfer() {
+
+
+        window.location.href =
+            window.location.pathname;
+
+
+    }
+
+
+    /* =====================================================
+       DASHBOARD
+    ===================================================== */
+
+
+    function goToDashboard() {
+
+
+        window.location.href =
+            "{% url 'dashboard' %}";
+
+
+    }
+
+
+    /* =====================================================
+       RETRY
+    ===================================================== */
+
+
+    function retryTransfer() {
+
+
+        resultPopup.classList.remove(
+            "show"
+        );
+
+
+        document.body.style.overflow =
+            "";
+
+
+        /*
+         * Keep selected beneficiary.
+         * User can simply enter the amount again.
+         */
+
+        if (amountSection) {
+
+            amountSection.style.display =
+                "block";
+
+        }
+
+
+        const amountInput =
+            document.getElementById("amount");
+
+
+        if (amountInput) {
+
+            amountInput.focus();
+
+        }
+
+
+    }
+
+
+    /* =====================================================
+       ESCAPE KEY
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+
+            /*
+             * Don't allow Escape to close
+             * the result popup accidentally.
+             *
+             * Banking actions should be explicit.
+             */
+
+
+            if (
+                event.key === "Escape" &&
+                resultPopup.classList.contains("show")
+            ) {
+
+                event.preventDefault();
+
+            }
+
+
+        }
+    );
+
+
+    /* =====================================================
+       DJANGO TRANSFER RESULT
+    ===================================================== */
+
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+
+            /*
+             * Backend should preferably send:
+             *
+             * transfer_status = "success"
+             * transfer_status = "failed"
+             * transfer_status = "cancelled"
+             */
+
+
+            const transferStatus =
+                "{{ transfer_status|default:''|escapejs }}"
+                    .toLowerCase()
+                    .trim();
+
+
+            /*
+             * SUCCESS
+             */
+
+            if (
+                transferStatus === "success"
+            ) {
+
+                showSuccessPopup();
+
+                return;
+
+            }
+
+
+            /*
+             * FAILED
+             */
+
+            if (
+                transferStatus === "failed"
+            ) {
+
+                showFailedPopup();
+
+                return;
+
+            }
+
+
+            /*
+             * CANCELLED
+             */
+
+            if (
+                transferStatus === "cancelled"
+            ) {
+
+                showCancelledPopup();
+
+                return;
+
+            }
+
+
+            /*
+             * BACKWARD COMPATIBILITY
+             *
+             * If your existing backend currently
+             * only sends:
+             *
+             * message = "Transfer successful!"
+             *
+             * the success popup will still work.
+             */
+
+            const djangoMessage =
+                "{{ message|default:''|escapejs }}"
+                    .toLowerCase()
+                    .trim();
+
+
+            const djangoError =
+                "{{ error|default:''|escapejs }}"
+                    .toLowerCase()
+                    .trim();
+
+
+            if (
+                djangoMessage ===
+                "transfer successful!"
+            ) {
+
+                showSuccessPopup();
+
+                return;
+
+            }
+
+
+            /*
+             * Detect cancellation if old backend
+             * sends a cancellation message.
+             */
+
+            if (
+                djangoMessage.includes("cancel") ||
+                djangoError.includes("cancel")
+            ) {
+
+                showCancelledPopup();
+
+                return;
+
+            }
+
+
+            /*
+             * Existing error means failed transfer.
+             */
+
+            if (
+                djangoError !== ""
+            ) {
+
+                /*
+                 * Only show popup if backend
+                 * explicitly indicates transfer failure.
+                 *
+                 * Normal validation errors remain
+                 * visible on the page.
+                 */
+
+                if (
+                    djangoError.includes("transfer") ||
+                    djangoError.includes("failed")
+                ) {
+
+                    showFailedPopup();
+
+                }
+
+            }
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

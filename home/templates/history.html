@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - Mini Bank</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; font-family: "Segoe UI", Arial, sans-serif; background: #f8f1f4; color: #333; }
+        .navbar { height: 68px; background: white; border-bottom: 1px solid #eadde2; display: flex; align-items: center; justify-content: space-between; padding: 0 45px; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .logo { width: 40px; height: 40px; border-radius: 50%; background: #a94d72; color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+        .brand-name { color: #54263b; font-size: 16px; font-weight: 600; }
+        .container { width: 1000px; max-width: 94%; margin: 35px auto; }
+        h1 { margin: 0; color: #54263b; font-size: 25px; font-weight: 600; }
+        .subtitle { margin: 6px 0 22px; color: #95858c; font-size: 13px; }
+        
+        /* Filter Card Styling */
+        .filter-card { background: white; border: 1px solid #eadde2; border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(80, 35, 55, 0.04); }
+        .filter-form { display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; }
+        .filter-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px; }
+        .filter-group label { font-size: 11px; font-weight: 600; color: #54263b; text-transform: uppercase; letter-spacing: 0.5px; }
+        .filter-group input, .filter-group select { padding: 9px 12px; border: 1px solid #eadde2; border-radius: 6px; font-size: 13px; color: #54263b; outline: none; background: #fdf9fa; }
+        .filter-group input:focus, .filter-group select:focus { border-color: #a94d72; background: white; }
+        .filter-actions { display: flex; gap: 8px; align-items: flex-end; }
+        
+        /* Buttons */
+        .btn-filter { padding: 9px 18px; border-radius: 6px; background: #a94d72; color: white; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .btn-filter:hover { background: #8f3e60; }
+        .btn-reset { padding: 9px 16px; border-radius: 6px; background: #f0e7eb; color: #54263b; text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; border: 1px solid #eadde2; }
+        .btn-reset:hover { background: #eadde2; }
+
+        .table-card { background: white; border: 1px solid #eadde2; border-radius: 10px; overflow-x: auto; box-shadow: 0 8px 22px rgba(80, 35, 55, 0.06); }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { padding: 13px 15px; background: #fbf1f5; color: #54263b; text-align: left; font-size: 12px; font-weight: 600; border-bottom: 1px solid #eadde2; }
+        td { padding: 13px 15px; color: #6d5b63; font-size: 12px; border-bottom: 1px solid #f0e7eb; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fdf9fa; }
+        .type { font-weight: 600; }
+        .empty { padding: 35px; background: white; border: 1px solid #eadde2; border-radius: 10px; text-align: center; color: #95858c; font-size: 13px; }
+        .back-button { display: inline-block; margin-top: 18px; padding: 9px 16px; border-radius: 6px; background: #a94d72; color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+        .back-button:hover { background: #8f3e60; }
+        .footer { margin-top: 35px; padding: 15px; border-top: 1px solid #eadde2; text-align: center; color: #9b8c93; font-size: 11px; }
+        @media (max-width: 600px) { .navbar { padding: 0 20px; } .container { max-width: 92%; } h1 { font-size: 22px; } .filter-form { flex-direction: column; } .filter-group { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo">MB</div>
+            <div class="brand-name">Mini Bank</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Transaction History</h1>
+        <p class="subtitle">View your previous banking transactions.</p>
+
+        <!-- Filter Card -->
+        <div class="filter-card">
+            <form method="GET" class="filter-form">
+                <div class="filter-group">
+                    <label for="start_date">From Date</label>
+                    <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+                </div>
+                <div class="filter-group">
+                    <label for="end_date">To Date</label>
+                    <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+                </div>
+                <div class="filter-group">
+                    <label for="trans_type">Transaction Type</label>
+                    <select id="trans_type" name="trans_type">
+                        <option value="">All Types</option>
+                        <option value="sent" {% if trans_type == 'sent' %}selected{% endif %}>Transfer Sent</option>
+                        <option value="received" {% if trans_type == 'received' %}selected{% endif %}>Transfer Received</option>
+                        <option value="deposit" {% if trans_type == 'deposit' %}selected{% endif %}>Deposit</option>
+                        <option value="withdrawal" {% if trans_type == 'withdrawal' %}selected{% endif %}>Withdrawal</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button type="submit" class="btn-filter">Apply Filter</button>
+                    <!-- Reset button URL aapke view route ke hisab se -->
+                    <a href="{% url 'transaction_history' %}" class="btn-reset">Reset Filter</a>
+                </div>
+            </form>
+        </div>
+
+        {% if history %}
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Account</th>
+                        <th>Beneficiary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for transaction in history %}
+                <tr>
+                    <td>{{ transaction.created_at }}</td>
+                    <td>{{ transaction.id }}</td>
+                    <td class="type">
+                        {% if transaction.type|stringformat:"s" == '0' %} Withdrawal
+                        {% elif transaction.type|stringformat:"s" == '1' %} Deposit
+                        {% elif transaction.type|stringformat:"s" == '2' %} Transfer Sent
+                        {% elif transaction.type|stringformat:"s" == '3' %} Transfer Received
+                        {% elif transaction.type|stringformat:"s" == 'DB' %} Transfer Sent
+                        {% elif transaction.type|stringformat:"s" == 'CR' %} Transfer Received
+                        {% else %} Unknown
+                        {% endif %}
+                    </td>
+                    <td>Rs. {{ transaction.trans_amount }}</td>
+                    <td>{{ transaction.account_no }}</td>
+                    <td>{% if transaction.beneficiary_acc_no %}{{ transaction.beneficiary_acc_no }}{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty">No transactions found matching your filter criteria.</div>
+        {% endif %}
+
+        <a href="{% url 'dashboard' %}" class="back-button">Back to Dashboard</a>
+        <div class="footer">Mini Bank | Secure Banking</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Audit Logs{% endblock %}
+{% block page_title %}Audit Logs{% endblock %}
+{% block crumb %}Audit Logs{% endblock %}
+
+{% block content %}
+  <div class="alert alert-secondary d-flex align-items-center" role="alert">
+    <i class="ph ph-lock-key me-2"></i>
+    <div>This is a read-only record of account freeze and unfreeze actions. Entries cannot be changed or removed here.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h5>Filters</h5></div>
+    <div class="card-body">
+      <form method="GET" class="row g-3 align-items-end">
+        <div class="col-md">
+          <label for="account" class="form-label">Account Number</label>
+          <input type="text" class="form-control" id="account" name="account" value="{{ account_q }}" maxlength="20" placeholder="e.g. 4870583" />
+        </div>
+        <div class="col-md">
+          <label for="action" class="form-label">Action</label>
+          <select class="form-select" id="action" name="action">
+            <option value="" {% if not action %}selected{% endif %}>All</option>
+            <option value="freeze" {% if action == 'freeze' %}selected{% endif %}>Freeze</option>
+            <option value="unfreeze" {% if action == 'unfreeze' %}selected{% endif %}>Unfreeze</option>
+          </select>
+        </div>
+        <div class="col-md">
+          <label for="outcome" class="form-label">Outcome</label>
+          <select class="form-select" id="outcome" name="outcome">
+            <option value="" {% if not outcome %}selected{% endif %}>All</option>
+            <option value="success" {% if outcome == 'success' %}selected{% endif %}>Success</option>
+            <option value="failure" {% if outcome == 'failure' %}selected{% endif %}>Failure</option>
+          </select>
+        </div>
+        <div class="col-md">
+          <label for="start_date" class="form-label">From</label>
+          <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date|date:'Y-m-d' }}" />
+        </div>
+        <div class="col-md">
+          <label for="end_date" class="form-label">To</label>
+          <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date|date:'Y-m-d' }}" />
+        </div>
+        <div class="col-md-auto d-flex gap-2">
+          <button type="submit" class="btn btn-primary"><i class="ph ph-funnel me-1"></i>Apply</button>
+          <a href="{% url 'admin_audit_logs' %}" class="btn btn-outline-secondary">Clear</a>
+        </div>
+      </form>
+      <p class="text-muted mt-3 mb-0">Dates use the database server's time.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h5>Log Entries ({{ total }})</h5></div>
+    <div class="card-body">
+      {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Admin</th>
+              <th>Action</th>
+              <th>Account</th>
+              <th>Owner</th>
+              <th>Reason</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for l in logs %}
+            <tr>
+              <td>{{ l.created_at|date:'d M Y, h:i A' }}</td>
+              <td>{{ l.admin_name|default:"—" }}</td>
+              <td><span class="badge bg-light-secondary text-secondary">{{ l.action|default:"—"|capfirst }}</span></td>
+              <td>
+                {% if l.account_id %}
+                  <a href="{% url 'admin_account_detail' l.account_id %}">{{ l.account_no }}</a>
+                {% else %}—{% endif %}
+              </td>
+              <td>{{ l.owner_name|default:"—" }}</td>
+              <td>{{ l.reason|default:"—" }}</td>
+              <td>
+                {% if l.outcome == 'success' %}
+                  <span class="badge bg-light-success text-success">Success</span>
+                {% else %}
+                  <span class="badge bg-light-danger text-danger">Failure</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No log entries found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% with prefix="?"|add:query_string|add:"&" %}
+        {% include '_admin_pagination.html' %}
+      {% endwith %}
+    </div>
+  </div>
+{% endblock %}

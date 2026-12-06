@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Mini Bank</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f1f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            width: 420px;
+            padding: 30px 35px;
+            background: #ffffff;
+            border: 1px solid #eadde2;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(80, 35, 55, 0.10);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .logo {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #a94d72;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        h1 {
+            margin: 0;
+            color: #54263b;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .subtitle {
+            margin: 5px 0 0;
+            color: #95858c;
+            font-size: 13px;
+        }
+        .message {
+            margin-bottom: 16px;
+            padding: 10px 12px;
+            background: #fbf1f5;
+            border: 1px solid #e8cbd7;
+            border-radius: 6px;
+            color: #7d3655;
+            font-size: 13px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4d3540;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            height: 40px;
+            padding: 8px 11px;
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #333;
+            font-size: 13px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #a94d72;
+            box-shadow: 0 0 0 2px rgba(169, 77, 114, 0.08);
+        }
+        input:invalid:not(:placeholder-shown) {
+            border-color: #c46a6a;
+        }
+        input::placeholder {
+            color: #aaa0a5;
+        }
+        .password-info {
+            margin-top: 5px;
+            color: #95858c;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .register-button {
+            width: 100%;
+            height: 42px;
+            margin-top: 4px;
+            border: none;
+            border-radius: 6px;
+            background: #a94d72;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .register-button:hover {
+            background: #8f3e60;
+        }
+        .home-button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+            background: white;
+            color: #6d4b5a;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .home-button:hover {
+            background: #faf5f7;
+            border-color: #b98a9e;
+            color: #8f3e60;
+        }
+        .footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid #eee5e9;
+            text-align: center;
+            color: #9b8c93;
+            font-size: 11px;
+        }
+        @media (max-width: 450px) {
+
+            .container {
+                width: 100%;
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <div class="logo">
+                MB
+            </div>
+
+            <h1>Register Account</h1>
+
+            <p class="subtitle">
+                Create your Mini Bank account
+            </p>
+
+        </div>
+
+
+        {% if message %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST" autocomplete="off">
+
+            {% csrf_token %}
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    maxlength="20"
+                    minlength="2"
+                    pattern="[A-Za-z ]+"
+                    title="Name can contain only letters and spaces."
+                    autocomplete="name"
+                    required
+                >
+            </div>
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label for="email">
+                    Email
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="50"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+            <!-- PHONE -->
+            <div class="form-group">
+                <label for="phone_number">
+                    Phone Number
+                </label>
+                <input
+                    type="tel"
+                    id="phone_number"
+                    name="phone_number"
+                    placeholder="03XXXXXXXXX"
+                    maxlength="11"
+                    minlength="11"
+                    pattern="03[0-9]{9}"
+                    title="Enter an 11-digit Pakistani mobile number starting with 03."
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+            <!-- ADDRESS -->
+            <div class="form-group">
+                <label for="address">
+                    Address
+                </label>
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="Enter your address"
+                    maxlength="30"
+                    minlength="5"
+                    autocomplete="street-address"
+                    required
+                >
+            </div>
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label for="password">
+                    Password
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+                <div class="password-info">
+                    Minimum 8 characters with uppercase, lowercase,
+                    number and special character.
+                </div>
+            </div>
+            <!-- CONFIRM PASSWORD -->
+            <div class="form-group">
+                <label for="confirm_password">
+                    Confirm Password
+                </label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+            <!-- BUTTON -->
+            <button
+                type="submit"
+                class="register-button"
+            >
+                Register
+            </button>
+        </form>
+        <a href="/" class="home-button">
+            Back to Home
+        </a>
+        <div class="footer">
+            Mini Bank &nbsp;|&nbsp; Secure Banking
+        </div>
+    </div>
+    <script>
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirm_password");
+        confirmPassword.addEventListener("input", function () {
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity(
+                    "Passwords do not match."
+                );
+            } else {
+                confirmPassword.setCustomValidity("");
+            }
+        });
+    </script>
+</body>
+</html>

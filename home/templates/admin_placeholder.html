@@ -1,0 +1,112 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome {
+        margin-bottom: 24px;
+    }
+
+    .welcome h1 {
+        color: #54263b;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .welcome p {
+        color: #95858c;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .panel {
+        background: #ffffff;
+        border: 1px solid #eadde2;
+        border-radius: 10px;
+        padding: 32px 24px;
+        box-shadow: 0 3px 12px rgba(84, 38, 59, 0.04);
+        text-align: center;
+    }
+
+    .empty-state {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .empty-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+        background: #f8f1f4;
+        color: #a94d72;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .empty-state h2 {
+        color: #54263b;
+        font-size: 20px;
+        margin: 0 0 10px;
+        font-weight: 600;
+    }
+
+    .empty-state p {
+        color: #95858c;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 7px 13px;
+        background: #f8f1f4;
+        color: #a94d72;
+        border: 1px solid #eadde2;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+        .welcome h1 {
+            font-size: 23px;
+        }
+
+        .panel {
+            padding: 26px 18px;
+        }
+    }
+</style>
+
+<section class="welcome">
+    <h1>{{ page_title }}</h1>
+    <p>Manage and review {{ page_title|lower }} from your Mini Bank admin panel.</p>
+</section>
+
+<section class="panel">
+    <div class="empty-state">
+        <div class="empty-icon">MB</div>
+
+        <h2>{{ page_title }}</h2>
+
+        <p>
+            This section is currently under development.
+            The {{ page_title|lower }} features will be available here
+            in a future update.
+        </p>
+
+        <span class="status">Coming Soon</span>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Bank</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f1f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            width: 420px;
+            padding: 38px 40px;
+            background: #ffffff;
+            border: 1px solid #eadde2;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(80, 35, 55, 0.10);
+            text-align: center;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #a94d72;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        h1 {
+            margin: 0;
+            color: #54263b;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin: 8px 0 27px;
+            color: #95858c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .info {
+            margin-bottom: 22px;
+            padding: 13px 15px;
+            background: #fbf1f5;
+            border: 1px solid #ead5df;
+            border-radius: 7px;
+            color: #6d4b5a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .register {
+            background: #a94d72;
+            color: white;
+            border: 1px solid #a94d72;
+        }
+
+        .register:hover {
+            background: #8f3e60;
+            border-color: #8f3e60;
+        }
+
+        .login {
+            background: white;
+            color: #6d4b5a;
+            border: 1px solid #d8c9d0;
+        }
+
+        .login:hover {
+            background: #faf5f7;
+            border-color: #b98a9e;
+            color: #8f3e60;
+        }
+
+        .footer {
+            margin-top: 23px;
+            padding-top: 13px;
+            border-top: 1px solid #eee5e9;
+            color: #9b8c93;
+            font-size: 11px;
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                width: 92%;
+                padding: 32px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            MB
+        </div>
+
+        <h1>Mini Bank</h1>
+
+        <p class="subtitle">
+            Your simple and secure online banking system
+        </p>
+
+        <div class="info">
+            Register for a new account or login to access your banking services.
+        </div>
+
+        <!-- REGISTER -->
+        <a href="{% url 'registration' %}" class="button register">
+            Register Account
+        </a>
+
+        <!-- LOGIN -->
+        <a href="{% url 'login' %}" class="button login">
+            Login
+        </a>
+
+        <div class="footer">
+            Mini Bank &nbsp;|&nbsp; Secure Banking
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+

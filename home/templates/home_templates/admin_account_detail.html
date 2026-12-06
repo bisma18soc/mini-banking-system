@@ -1,0 +1,105 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Account {{ account.account_no }}{% endblock %}
+{% block page_title %}Account {{ account.account_no }}{% endblock %}
+{% block crumb %}Account {{ account.account_no }}{% endblock %}
+
+{% block content %}
+  <a href="{% url 'admin_accounts' %}" class="btn btn-outline-secondary btn-sm mb-3">
+    <i class="ph ph-arrow-left me-1"></i>Back to accounts
+  </a>
+
+  <div class="card">
+    <div class="card-header"><h5>Account Details</h5></div>
+    <div class="card-body">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="text-muted mb-1">Account Number</div><h6 class="mb-0">{{ account.account_no }}</h6></div>
+        <div class="col-md-4">
+          <div class="text-muted mb-1">Owner</div>
+          <h6 class="mb-0"><a href="{% url 'admin_customer_detail' account.owner_id %}">{{ account.owner_name|default:"—" }}</a></h6>
+        </div>
+        <div class="col-md-4"><div class="text-muted mb-1">Owner Email</div><h6 class="mb-0">{{ account.owner_email|default:"—" }}</h6></div>
+        <div class="col-md-4"><div class="text-muted mb-1">Balance</div><h6 class="mb-0">Rs. {{ account.balance|default:0|floatformat:2 }}</h6></div>
+        <div class="col-md-4">
+          <div class="text-muted mb-1">Status</div>
+          {% if account..status|stringformat:"s" == "1" %}
+            <span class="badge bg-light-success text-success">Active</span>
+          {% else %}
+            <span class="badge bg-light-info text-info">Frozen</span>
+          {% endif %}
+        </div>
+        <div class="col-md-4"><div class="text-muted mb-1">Opened</div><h6 class="mb-0">{{ account.created_at|date:'d M Y' }}</h6></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      {% if account..status|stringformat:"s" == "1" %}
+        <h5><i class="ph ph-snowflake me-2 text-info"></i>Freeze this account</h5>
+      {% else %}
+        <h5><i class="ph ph-lock-key-open me-2 text-success"></i>Unfreeze this account</h5>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      {% if account..status|stringformat:"s" == "1" %}
+        <p class="text-muted">A frozen account cannot deposit, withdraw, send or receive transfers.</p>
+      {% else %}
+        <p class="text-muted">The customer will be able to use this account again.</p>
+      {% endif %}
+
+      <form method="POST" action="{% url 'admin_account_status' account.id %}" onsubmit="return confirm('Are you sure?');">
+        {% csrf_token %}
+        {% if account..status|stringformat:"s" == "1" %}
+          <input type="hidden" name="action" value="freeze" />
+        {% else %}
+          <input type="hidden" name="action" value="unfreeze" />
+        {% endif %}
+
+        <div class="mb-3">
+          <label for="reason" class="form-label">Reason (required)</label>
+          <textarea class="form-control" id="reason" name="reason" rows="3" required minlength="5" maxlength="255"
+                    placeholder="Write why you are doing this (5 to 255 characters)"></textarea>
+        </div>
+
+        {% if account..status|stringformat:"s" == "1" %}
+          <button type="submit" class="btn btn-info"><i class="ph ph-snowflake me-1"></i>Freeze Account</button>
+        {% else %}
+          <button type="submit" class="btn btn-success"><i class="ph ph-lock-key-open me-1"></i>Unfreeze Account</button>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h5>Status History</h5></div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr><th>Date &amp; Time</th><th>Action</th><th>Admin</th><th>Reason</th><th>Outcome</th></tr>
+          </thead>
+          <tbody>
+            {% for h in history %}
+            <tr>
+              <td>{{ h.created_at|date:'d M Y, h:i A' }}</td>
+              <td><span class="badge bg-light-secondary text-secondary">{{ h.action|capfirst }}</span></td>
+              <td>{{ h.admin_name|default:"—" }}</td>
+              <td>{{ h.reason|default:"—" }}</td>
+              <td>
+                {% if h.outcome == 'success' %}
+                  <span class="badge bg-light-success text-success">Success</span>
+                {% else %}
+                  <span class="badge bg-light-danger text-danger">Failure</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">No status changes yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

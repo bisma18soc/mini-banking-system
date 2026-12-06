@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deposit Money - Mini Bank</title>
+<style>
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+    * {
+        box-sizing: border-box;
+    }
+    body {
+
+        margin: 0;
+
+        min-height: 100vh;
+
+        font-family: "Segoe UI", Arial, sans-serif;
+
+        background: #f8f1f4;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        color: #333;
+    }
+    /* =====================================================
+       MAIN CARD
+    ===================================================== */
+
+    .container {
+
+        width: 400px;
+
+        max-width: 92%;
+
+        padding: 32px 35px;
+
+        background: white;
+
+        border: 1px solid #eadde2;
+
+        border-radius: 12px;
+
+        box-shadow:
+            0 12px 30px rgba(80, 35, 55, 0.10);
+    }
+
+
+    /* =====================================================
+       LOGO
+    ===================================================== */
+
+    .logo {
+
+        width: 48px;
+
+        height: 48px;
+
+        margin: 0 auto 14px;
+
+        border-radius: 50%;
+
+        background: #a94d72;
+
+        color: white;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 16px;
+
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       HEADING
+    ===================================================== */
+
+    h1 {
+
+        margin: 0;
+
+        text-align: center;
+
+        color: #54263b;
+
+        font-size: 24px;
+
+        font-weight: 600;
+    }
+
+
+    .subtitle {
+
+        margin: 6px 0 22px;
+
+        text-align: center;
+
+        color: #95858c;
+
+        font-size: 13px;
+    }
+
+
+    /* =====================================================
+       BALANCE
+    ===================================================== */
+
+    .balance {
+
+        padding: 13px;
+
+        margin-bottom: 20px;
+
+        background: #faf5f7;
+
+        border: 1px solid #eadde2;
+
+        border-radius: 7px;
+
+        text-align: center;
+
+        color: #6d4b5a;
+
+        font-size: 13px;
+    }
+
+
+    .balance strong {
+
+        color: #54263b;
+
+        font-size: 16px;
+    }
+
+
+    /* =====================================================
+       FORM
+    ===================================================== */
+
+    label {
+
+        display: block;
+
+        margin-bottom: 6px;
+
+        color: #4d3540;
+
+        font-size: 13px;
+
+        font-weight: 600;
+    }
+
+
+    input {
+
+        width: 100%;
+
+        height: 43px;
+
+        padding: 8px 12px;
+
+        border: 1px solid #d8c9d0;
+
+        border-radius: 6px;
+
+        font-size: 13px;
+
+        outline: none;
+
+        color: #333;
+    }
+
+
+    input:focus {
+
+        border-color: #a94d72;
+
+        box-shadow:
+            0 0 0 2px rgba(169, 77, 114, 0.08);
+    }
+
+
+    /* Remove browser spinner arrows */
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+
+        -webkit-appearance: none;
+
+        margin: 0;
+    }
+
+
+    input[type=number] {
+
+        -moz-appearance: textfield;
+    }
+
+
+    /* =====================================================
+       DEPOSIT BUTTON
+    ===================================================== */
+
+    .deposit-button {
+
+        width: 100%;
+
+        height: 43px;
+
+        margin-top: 17px;
+
+        border: none;
+
+        border-radius: 6px;
+
+        background: #a94d72;
+
+        color: white;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+    }
+
+
+    .deposit-button:hover {
+
+        background: #8f3e60;
+    }
+
+
+    /* =====================================================
+       BACK BUTTON
+    ===================================================== */
+
+    .back-button {
+
+        display: block;
+
+        margin-top: 10px;
+
+        padding: 10px;
+
+        border: 1px solid #d8c9d0;
+
+        border-radius: 6px;
+
+        text-align: center;
+
+        text-decoration: none;
+
+        color: #6d4b5a;
+
+        font-size: 13px;
+
+        transition: 0.2s ease;
+    }
+
+
+    .back-button:hover {
+
+        background: #faf5f7;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .footer {
+
+        margin-top: 20px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid #eee5e9;
+
+        text-align: center;
+
+        color: #9b8c93;
+
+        font-size: 11px;
+    }
+
+
+    /* =====================================================
+       SUCCESS / ERROR MODAL
+    ===================================================== */
+
+    .modal-overlay {
+
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(55, 25, 40, 0.42);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 20px;
+
+        z-index: 1000;
+
+        backdrop-filter: blur(3px);
+    }
+
+
+    .modal {
+
+        width: 390px;
+
+        max-width: 100%;
+
+        padding: 30px;
+
+        background: white;
+
+        border-radius: 14px;
+
+        text-align: center;
+
+        box-shadow:
+            0 20px 50px rgba(60, 25, 45, 0.20);
+
+        animation: modalIn 0.22s ease;
+    }
+
+
+    @keyframes modalIn {
+
+        from {
+
+            opacity: 0;
+
+            transform: translateY(12px) scale(0.98);
+        }
+
+        to {
+
+            opacity: 1;
+
+            transform: translateY(0) scale(1);
+        }
+    }
+
+
+    /* =====================================================
+       MODAL ICON
+    ===================================================== */
+
+    .modal-icon {
+
+        width: 54px;
+
+        height: 54px;
+
+        margin: 0 auto 16px;
+
+        border-radius: 50%;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 25px;
+
+        font-weight: 600;
+    }
+
+
+    .success-icon {
+
+        background: #f5e6ed;
+
+        color: #a94d72;
+    }
+
+
+    .error-icon {
+
+        background: #f8e9ee;
+
+        color: #9d405f;
+    }
+
+
+    /* =====================================================
+       MODAL TEXT
+    ===================================================== */
+
+    .modal h2 {
+
+        margin: 0;
+
+        color: #54263b;
+
+        font-size: 20px;
+
+        font-weight: 600;
+    }
+
+
+    .modal p {
+
+        margin: 9px 0 22px;
+
+        color: #806f77;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+
+    .transaction-info {
+
+        margin-bottom: 20px;
+
+        padding: 11px;
+
+        background: #faf5f7;
+
+        border: 1px solid #eadde2;
+
+        border-radius: 7px;
+
+        color: #6d4b5a;
+
+        font-size: 12px;
+    }
+
+
+    .transaction-info strong {
+
+        color: #54263b;
+
+        font-size: 14px;
+    }
+
+
+    /* =====================================================
+       MODAL BUTTONS
+    ===================================================== */
+
+    .modal-actions {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 9px;
+    }
+
+
+    .modal-button {
+
+        width: 100%;
+
+        min-height: 41px;
+
+        border-radius: 6px;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        text-decoration: none;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+    }
+
+
+    .primary-button {
+
+        border: none;
+
+        background: #a94d72;
+
+        color: white;
+    }
+
+
+    .primary-button:hover {
+
+        background: #8f3e60;
+    }
+
+
+    .secondary-button {
+
+        border: 1px solid #d8c9d0;
+
+        background: white;
+
+        color: #6d4b5a;
+    }
+
+
+    .secondary-button:hover {
+
+        background: #faf5f7;
+    }
+
+
+    .retry-button {
+
+        border: 1px solid #c995aa;
+
+        background: #fbf1f5;
+
+        color: #8f3e60;
+    }
+
+
+    .retry-button:hover {
+
+        background: #f5e4eb;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 430px) {
+
+        .container {
+
+            padding: 28px 22px;
+        }
+
+        .modal {
+
+            padding: 25px 20px;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     MAIN DEPOSIT CARD
+===================================================== -->
+
+<div class="container">
+
+
+    <div class="logo">
+        MB
+    </div>
+
+
+    <h1>
+        Deposit Money
+    </h1>
+
+
+    <p class="subtitle">
+        Add money to your Mini Bank account
+    </p>
+
+
+
+    <!-- =================================================
+         CURRENT BALANCE
+    ================================================= -->
+
+    {% if balance != None %}
+
+        <div class="balance">
+
+            Current Balance:
+
+            <strong>
+                Rs. {{ balance }}
+            </strong>
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- =================================================
+         DEPOSIT FORM
+    ================================================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <label for="amount">
+            Enter Amount
+        </label>
+
+
+        <input
+            type="number"
+            id="amount"
+            name="amount"
+            min="0"
+            step="0.01"
+            placeholder="Enter amount"
+            value="{{ amount|default:'' }}"
+            required
+        >
+
+
+        <button
+            type="submit"
+            class="deposit-button"
+        >
+            Deposit Money
+        </button>
+
+    </form>
+
+
+
+    <!-- =================================================
+         BACK TO DASHBOARD
+    ================================================= -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back-button"
+    >
+        Back to Dashboard
+    </a>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <div class="footer">
+
+        Mini Bank &nbsp;|&nbsp; Secure Banking
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     SUCCESS MODAL
+===================================================== -->
+
+{% if status == 'success' %}
+
+    <div class="modal-overlay">
+
+        <div class="modal">
+
+
+            <div class="modal-icon success-icon">
+
+                ✓
+
+            </div>
+
+
+            <h2>
+                Deposit Successful
+            </h2>
+
+
+            <p>
+                {{ message }}
+            </p>
+
+
+            {% if amount %}
+
+                <div class="transaction-info">
+
+                    Deposited Amount
+
+                    <br>
+
+                    <strong>
+                        Rs. {{ amount }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <div class="modal-actions">
+
+
+                <!-- NEW TRANSACTION -->
+
+                <a
+                    href="{% url 'deposit' %}"
+                    class="modal-button primary-button"
+                >
+                    New Transaction
+                </a>
+
+
+                <!-- BACK HOME -->
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="modal-button secondary-button"
+                >
+                    Back to Home
+                </a>
+
+
+                <!-- RETRY -->
+
+                <a
+                    href="{% url 'deposit' %}"
+                    class="modal-button retry-button"
+                >
+                    Retry
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     ERROR MODAL
+===================================================== -->
+
+{% if status == 'error' %}
+
+    <div class="modal-overlay">
+
+        <div class="modal">
+
+
+            <div class="modal-icon error-icon">
+
+                !
+
+            </div>
+
+
+            <h2>
+                Deposit Unsuccessful
+            </h2>
+
+
+            <p>
+                {{ message }}
+            </p>
+
+
+
+            <div class="modal-actions">
+
+
+                <!-- RETRY -->
+
+                <a
+                    href="{% url 'deposit' %}"
+                    class="modal-button primary-button"
+                >
+                    Retry
+                </a>
+
+
+                <!-- BACK HOME -->
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="modal-button secondary-button"
+                >
+                    Back to Home
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+</body>
+
+</html>

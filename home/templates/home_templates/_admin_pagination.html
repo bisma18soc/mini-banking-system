@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+  <span class="text-muted">Page {{ page }} of {{ total_pages }}</span>
+  <nav aria-label="Pages">
+    <ul class="pagination mb-0">
+      <li class="page-item {% if not has_prev %}disabled{% endif %}">
+        <a class="page-link" href="{% if has_prev %}{{ prefix }}page={{ prev_page }}{% else %}#{% endif %}">&laquo; Previous</a>
+      </li>
+      <li class="page-item {% if not has_next %}disabled{% endif %}">
+        <a class="page-link" href="{% if has_next %}{{ prefix }}page={{ next_page }}{% else %}#{% endif %}">Next &raquo;</a>
+      </li>
+    </ul>
+  </nav>
+</div>

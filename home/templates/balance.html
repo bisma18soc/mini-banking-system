@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check Balance - Mini Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background: #f8f1f4;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #333;
+        }
+
+
+        /* MAIN CARD */
+
+        .container {
+            width: 420px;
+            max-width: 92%;
+
+            background: #ffffff;
+
+            border: 1px solid #eadde2;
+            border-radius: 12px;
+
+            padding: 32px 35px;
+
+            box-shadow:
+                0 14px 35px rgba(80, 35, 55, 0.10);
+        }
+
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        .logo {
+            width: 48px;
+            height: 48px;
+
+            margin: 0 auto 12px;
+
+            border-radius: 50%;
+
+            background: #a94d72;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+
+        h1 {
+            margin: 0;
+
+            color: #54263b;
+
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+
+        .subtitle {
+            margin: 6px 0 0;
+
+            color: #95858c;
+
+            font-size: 13px;
+        }
+
+
+        /* ACCOUNT INFORMATION */
+
+        .account-box {
+            padding: 15px 16px;
+
+            background: #fbf5f7;
+
+            border: 1px solid #ead5df;
+            border-radius: 8px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .label {
+            margin-bottom: 5px;
+
+            color: #95858c;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .account-number {
+            color: #54263b;
+
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+
+        /* BALANCE */
+
+        .balance-box {
+            padding: 22px 18px;
+
+            background: #ffffff;
+
+            border: 1px solid #eadde2;
+            border-radius: 8px;
+
+            text-align: center;
+
+            margin-bottom: 22px;
+        }
+
+
+        .balance-label {
+            color: #95858c;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .balance {
+            color: #a94d72;
+
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+
+        /* BUTTONS */
+
+        .back-button {
+            display: block;
+
+            width: 100%;
+
+            padding: 11px;
+
+            border-radius: 6px;
+
+            background: #a94d72;
+            color: white;
+
+            text-align: center;
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+
+        .back-button:hover {
+            background: #8f3e60;
+        }
+
+
+        .dashboard-button {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+
+            background: white;
+            color: #6d4b5a;
+
+            text-align: center;
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+
+        .dashboard-button:hover {
+            background: #faf5f7;
+
+            border-color: #b98a9e;
+
+            color: #8f3e60;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 19px;
+
+            padding-top: 12px;
+
+            border-top: 1px solid #eee5e9;
+
+            text-align: center;
+
+            color: #9b8c93;
+
+            font-size: 11px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="logo">
+                MB
+            </div>
+
+            <h1>
+                Account Balance
+            </h1>
+
+            <p class="subtitle">
+                View your current Mini Bank balance
+            </p>
+
+        </div>
+
+
+
+        <!-- ACCOUNT NUMBER -->
+
+        <div class="account-box">
+
+            <div class="label">
+                ACCOUNT NUMBER
+            </div>
+
+            <div class="account-number">
+                {{ account_number }}
+            </div>
+
+        </div>
+
+
+
+        <!-- BALANCE -->
+
+        <div class="balance-box">
+
+            <div class="balance-label">
+                CURRENT BALANCE
+            </div>
+
+            <div class="balance">
+                Rs. {{ balance }}
+            </div>
+
+        </div>
+
+
+
+        <!-- BUTTONS -->
+
+        <a href="/dashboard/" class="back-button">
+            Back to Dashboard
+        </a>
+
+        <a href="/login/" class="dashboard-button">
+            Back to Login
+        </a>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            Mini Bank &nbsp;|&nbsp; Secure Banking
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

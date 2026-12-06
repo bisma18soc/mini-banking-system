@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Withdrawal - Mini Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 15%,
+                    rgba(211, 123, 160, 0.13),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 85%,
+                    rgba(169, 77, 114, 0.10),
+                    transparent 30%
+                ),
+                #f8f1f4;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 35px 20px;
+
+            color: #34232b;
+        }
+
+
+        /* =========================
+           MAIN PAGE
+        ========================= */
+
+        .page {
+            width: 100%;
+            max-width: 480px;
+        }
+
+
+        /* =========================
+           BRAND
+        ========================= */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            width: 54px;
+            height: 54px;
+
+            margin: 0 auto 10px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #bd6087,
+                    #913d62
+                );
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            letter-spacing: .5px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(145, 61, 98, 0.22);
+        }
+
+        .brand-name {
+            color: #54263b;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            letter-spacing: 1.6px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #eadde2;
+
+            border-radius: 20px;
+
+            padding: 34px;
+
+            box-shadow:
+                0 22px 55px
+                rgba(80, 35, 55, 0.12);
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+
+            color: #402530;
+
+            font-size: 27px;
+            font-weight: 650;
+
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+
+            color: #95858c;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           ACCOUNT INFORMATION
+        ========================= */
+
+        .account-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7fa,
+                    #fbf0f5
+                );
+
+            border: 1px solid #ead5df;
+
+            border-radius: 14px;
+
+            padding: 17px 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .account-label {
+
+            color: #987986;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 1.1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 5px;
+        }
+
+        .account-number {
+
+            color: #54263b;
+
+            font-size: 15px;
+
+            font-weight: 650;
+
+            margin-bottom: 14px;
+        }
+
+        .balance-row {
+
+            border-top: 1px solid #eadde2;
+
+            padding-top: 13px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .balance-label {
+
+            color: #745866;
+
+            font-size: 12px;
+        }
+
+        .balance-value {
+
+            color: #8e3d61;
+
+            font-size: 17px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-label {
+
+            display: block;
+
+            color: #49323d;
+
+            font-size: 13px;
+
+            font-weight: 650;
+
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+        .currency {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #8e6173;
+
+            font-size: 13px;
+
+            font-weight: 650;
+        }
+
+        .amount-input {
+
+            width: 100%;
+
+            height: 51px;
+
+            padding:
+                0 15px 0 45px;
+
+            border:
+                1px solid #d9c7cf;
+
+            border-radius: 11px;
+
+            background: white;
+
+            outline: none;
+
+            color: #34232b;
+
+            font-size: 15px;
+
+            transition: .2s ease;
+        }
+
+        .amount-input:focus {
+
+            border-color: #a94d72;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(169, 77, 114, 0.08);
+        }
+
+        .amount-input::placeholder {
+
+            color: #b2a2a9;
+        }
+
+
+        /* =========================
+           WITHDRAW BUTTON
+        ========================= */
+
+        .withdraw-button {
+
+            width: 100%;
+
+            height: 51px;
+
+            margin-top: 18px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #b65a80,
+                    #923f63
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 650;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 9px 20px
+                rgba(146, 63, 99, 0.20);
+
+            transition: .2s ease;
+        }
+
+        .withdraw-button:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(146, 63, 99, 0.25);
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-button {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            height: 46px;
+
+            margin-top: 12px;
+
+            border:
+                1px solid #ddcdd5;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            color: #684958;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: .2s ease;
+        }
+
+        .back-button:hover {
+
+            background: #fcf7f9;
+
+            border-color: #cdb5c0;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #a3939b;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           MODAL OVERLAY
+        ========================= */
+
+        .modal-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(45, 24, 34, 0.48);
+
+            backdrop-filter: blur(5px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+
+            width: 100%;
+
+            max-width: 410px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 32px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 70px
+                rgba(45, 24, 34, 0.25);
+
+            animation:
+                popup .25s ease;
+        }
+
+        @keyframes popup {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px)
+                    scale(.97);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        /* =========================
+           MODAL ICON
+        ========================= */
+
+        .modal-icon {
+
+            width: 60px;
+            height: 60px;
+
+            margin:
+                0 auto 17px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            font-weight: 700;
+        }
+
+        .success-icon {
+
+            background: #f5e6ed;
+
+            color: #9a456a;
+        }
+
+        .error-icon {
+
+            background: #f8e8ec;
+
+            color: #a3405c;
+        }
+
+
+        /* =========================
+           MODAL TEXT
+        ========================= */
+
+        .modal h2 {
+
+            color: #402530;
+
+            font-size: 21px;
+
+            margin-bottom: 8px;
+        }
+
+        .modal-message {
+
+            color: #8d7b83;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           TRANSACTION AMOUNT
+        ========================= */
+
+        .transaction-amount {
+
+            background: #faf3f6;
+
+            border:
+                1px solid #ead9e1;
+
+            border-radius: 11px;
+
+            padding: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .transaction-amount span {
+
+            display: block;
+
+            color: #9b8991;
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+        .transaction-amount strong {
+
+            color: #8e3d61;
+
+            font-size: 19px;
+        }
+
+
+        /* =========================
+           MODAL BUTTONS
+        ========================= */
+
+        .modal-buttons {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+        .modal-button {
+
+            height: 45px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 13px;
+
+            font-weight: 650;
+        }
+
+        .primary-button {
+
+            background: #a94d72;
+
+            color: white;
+        }
+
+        .primary-button:hover {
+
+            background: #8f3e60;
+        }
+
+        .secondary-button {
+
+            background: white;
+
+            border:
+                1px solid #dac8d0;
+
+            color: #694958;
+        }
+
+        .secondary-button:hover {
+
+            background: #faf5f7;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 520px) {
+
+            .card {
+                padding: 27px 21px;
+            }
+
+            .modal {
+                padding: 27px 21px;
+            }
+
+            .modal-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="page">
+
+
+        <!-- =========================
+             BRAND
+        ========================= -->
+
+        <div class="brand">
+
+            <div class="logo">
+                MB
+            </div>
+
+            <div class="brand-name">
+                Mini Bank
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             MAIN CARD
+        ========================= -->
+
+        <div class="card">
+
+
+            <div class="heading">
+
+                <h1>
+                    Withdrawal
+                </h1>
+
+                <p>
+                    Securely withdraw funds from your Mini Bank account.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 ACCOUNT DETAILS
+            ========================= -->
+
+            <div class="account-box">
+
+                <div class="account-label">
+                    Available Account
+                </div>
+
+                <div class="account-number">
+
+                    Account No.
+                    {{ request.session.account_number }}
+
+                </div>
+
+
+                <div class="balance-row">
+
+                    <span class="balance-label">
+                        Current Balance
+                    </span>
+
+                    <span class="balance-value">
+
+                        Rs. {{ balance }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 WITHDRAWAL FORM
+            ========================= -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <label
+                    class="form-label"
+                    for="amount">
+
+                    Withdrawal Amount
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <span class="currency">
+                        Rs.
+                    </span>
+
+
+                    <input
+                        class="amount-input"
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="withdraw-button">
+
+                    Withdraw Money
+
+                </button>
+
+            </form>
+
+
+            <!-- =========================
+                 BACK TO DASHBOARD
+            ========================= -->
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="back-button">
+
+                Back to Dashboard
+
+            </a>
+
+
+            <div class="footer">
+
+                Mini Bank
+                &nbsp;•&nbsp;
+                Secure Banking
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         SUCCESS MODAL
+    ================================================== -->
+
+    {% if status == 'success' %}
+
+    <div class="modal-overlay">
+
+        <div class="modal">
+
+
+            <div class="modal-icon success-icon">
+
+                ✓
+
+            </div>
+
+
+            <h2>
+
+                Withdrawal Successful
+
+            </h2>
+
+
+            <p class="modal-message">
+
+                {{ message }}
+
+            </p>
+
+
+            <div class="transaction-amount">
+
+                <span>
+
+                    Amount Withdrawn
+
+                </span>
+
+
+                <strong>
+
+                    Rs. {{ amount }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-buttons">
+
+
+                <a
+                    href="{% url 'withdrawal' %}"
+                    class="modal-button primary-button">
+
+                    New Transaction
+
+                </a>
+
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="modal-button secondary-button">
+
+                    Back to Home
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ==================================================
+         ERROR MODAL
+    ================================================== -->
+
+    {% if status == 'error' %}
+
+    <div class="modal-overlay">
+
+        <div class="modal">
+
+
+            <div class="modal-icon error-icon">
+
+                !
+
+            </div>
+
+
+            <h2>
+
+                Withdrawal Unsuccessful
+
+            </h2>
+
+
+            <p class="modal-message">
+
+                {{ message }}
+
+            </p>
+
+
+            <div class="modal-buttons">
+
+
+                <a
+                    href="{% url 'withdrawal' %}"
+                    class="modal-button primary-button">
+
+                    Retry
+
+                </a>
+
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="modal-button secondary-button">
+
+                    Back to Home
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - Mini Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background: #f8f1f4;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #333;
+        }
+
+
+        /* MAIN CARD */
+
+        .container {
+            width: 410px;
+            max-width: 92%;
+
+            background: #ffffff;
+
+            border: 1px solid #eadde2;
+            border-radius: 12px;
+
+            padding: 32px 35px;
+
+            box-shadow:
+                0 14px 35px rgba(80, 35, 55, 0.10);
+        }
+
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+
+        .logo {
+            width: 48px;
+            height: 48px;
+
+            margin: 0 auto 12px;
+
+            border-radius: 50%;
+
+            background: #a94d72;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+
+        h1 {
+            margin: 0;
+
+            color: #54263b;
+
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+
+        .subtitle {
+            margin: 6px 0 0;
+
+            color: #95858c;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+            margin-bottom: 17px;
+
+            padding: 10px 12px;
+
+            background: #fbf1f5;
+
+            border: 1px solid #e8cbd7;
+            border-radius: 6px;
+
+            color: #7d3655;
+
+            font-size: 13px;
+
+            text-align: center;
+        }
+
+
+        /* INFORMATION */
+
+        .info-box {
+            margin-bottom: 20px;
+
+            padding: 13px 14px;
+
+            background: #fbf5f7;
+
+            border: 1px solid #ead5df;
+            border-radius: 7px;
+
+            color: #6d4b5a;
+
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+
+        label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            color: #4d3540;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        input {
+            width: 100%;
+            height: 40px;
+
+            padding: 8px 11px;
+
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+
+            background: #ffffff;
+
+            color: #333;
+
+            font-size: 13px;
+
+            outline: none;
+        }
+
+
+        input:focus {
+            border-color: #a94d72;
+
+            box-shadow:
+                0 0 0 2px rgba(169, 77, 114, 0.08);
+        }
+
+
+        input::placeholder {
+            color: #aaa0a5;
+        }
+
+
+        /* CREATE BUTTON */
+
+        .create-button {
+            width: 100%;
+            height: 41px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: #a94d72;
+            color: white;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .create-button:hover {
+            background: #8f3e60;
+        }
+
+
+        /* HOME BUTTON */
+
+        .home-button {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            border: 1px solid #d8c9d0;
+            border-radius: 6px;
+
+            background: white;
+            color: #6d4b5a;
+
+            text-align: center;
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+
+        .home-button:hover {
+            background: #faf5f7;
+
+            border-color: #b98a9e;
+
+            color: #8f3e60;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 19px;
+
+            padding-top: 12px;
+
+            border-top: 1px solid #eee5e9;
+
+            text-align: center;
+
+            color: #9b8c93;
+
+            font-size: 11px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 92%;
+                padding: 28px 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="logo">
+                MB
+            </div>
+
+            <h1>
+                Create Bank Account
+            </h1>
+
+            <p class="subtitle">
+                Open your Mini Bank account using your registered email
+            </p>
+
+        </div>
+
+
+
+        <!-- MESSAGE -->
+
+        {% if message %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- INFORMATION -->
+
+        <div class="info-box">
+            Enter the email address you used during registration.
+            Your bank account will be created automatically.
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Registered Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="create-button">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+
+        <!-- HOME -->
+
+        <a href="/" class="home-button">
+            Back to Home
+        </a>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            Mini Bank &nbsp;|&nbsp; Secure Banking
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
+```
