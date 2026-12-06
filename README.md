@@ -115,4 +115,4 @@ The tests create a temporary `mini_bank_test` database and remove it afterwards,
 ## Author
 
 **Bisma Fiaz**
-Supervisor: Mr. Muhammad Subhan, Punjab Information Technology Board (PITB)
+
